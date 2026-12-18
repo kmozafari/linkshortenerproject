@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getRedirectUrlBySlug } from "@/data/links";
-import { redirectUrlSchema, slugSchema } from "@/lib/link-schemas";
+import { redirectSlugSchema, redirectUrlSchema } from "@/lib/link-schemas";
 
 const notFound = () => new NextResponse("Link not found", { status: 404 });
 
@@ -10,7 +10,7 @@ export async function GET(
 ) {
   const params = await ctx.params;
 
-  const slug = slugSchema.safeParse(params.slug);
+  const slug = redirectSlugSchema.safeParse(params.slug);
   if (!slug.success) return notFound();
 
   const targetUrl = await getRedirectUrlBySlug(slug.data);
