@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { SignUpButton, Show } from "@clerk/nextjs";
 import { BarChart3, Link2, ShieldCheck, Zap } from "lucide-react";
@@ -62,7 +63,7 @@ export default function Home() {
             </SignUpButton>
           </Show>
           <Show when="signed-in">
-            <Button size="lg" render={<a href="/dashboard" />}>
+            <Button size="lg" nativeButton={false} render={<Link href="/dashboard" />}>
               Go to dashboard
             </Button>
           </Show>

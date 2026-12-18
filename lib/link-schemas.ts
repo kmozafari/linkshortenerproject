@@ -48,3 +48,8 @@ export const deleteLinkSchema = z.object({
 export type CreateLinkInput = z.infer<typeof createLinkSchema>;
 export type UpdateLinkInput = z.infer<typeof updateLinkSchema>;
 export type DeleteLinkInput = z.infer<typeof deleteLinkSchema>;
+
+// Lookup-side schemas for the redirect handler. Deliberately lenient on the
+// slug (only length-bound to the column) so existing links always resolve.
+export const redirectSlugSchema = z.string().min(1).max(64);
+export const redirectUrlSchema = z.url({ protocol: /^https?$/ });

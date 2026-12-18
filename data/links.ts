@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, or } from "drizzle-orm";
 
 import { db } from "@/db";
 import { type Link, linksTable } from "@/db/schema";
@@ -86,4 +86,23 @@ export async function deleteLink(
     .where(and(eq(linksTable.id, id), eq(linksTable.userId, userId)))
     .returning({ id: linksTable.id });
   return { ok: deleted.length > 0 };
+}
+
+/** Returns the target URL for an active, non-expired slug, or null. */
+export async function getRedirectUrlBySlug(
+  slug: string,
+): Promise<string | null> {
+  const [link] = await db
+    .select({ originalUrl: linksTable.originalUrl })
+    .from(linksTable)
+    .where(
+      and(
+        eq(linksTable.slug, slug),
+        eq(linksTable.isActive, true),
+        or(isNull(linksTable.expiresAt), gt(linksTable.expiresAt, new Date())),
+      ),
+    )
+    .limit(1);
+
+  return link?.originalUrl ?? null;
 }
