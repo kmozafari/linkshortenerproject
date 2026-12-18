@@ -57,7 +57,7 @@ export default function Home() {
         </p>
         <Suspense>
           <Show when="signed-out">
-            <SignUpButton>
+            <SignUpButton mode="modal">
               <Button size="lg">Get started for free</Button>
             </SignUpButton>
           </Show>
